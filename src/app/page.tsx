@@ -127,7 +127,7 @@ export default function Home() {
               { icon: <Sparkles size={18} />, title: "VFX & Animation", items: ["Combat VFX", "Marker-driven effects", "Combo animation", "Blender to Roblox"], proj: "Heizou combat kit" },
               { icon: <Bot size={18} />, title: "AI & Game Logic", items: ["Enemy AI", "Boss behaviours", "Spawning", "State machines"], proj: "Bloom Prison" },
               { icon: <Boxes size={18} />, title: "Progression & Inventory", items: ["XP & unlocks", "Inventory", "Shops", "Save data"], proj: "Steal a Viral Squishy" },
-              { icon: <Coins size={18} />, title: "Economy & Monetization", items: ["IAP", "Ads", "In-game economy", "Rebirth loops"], proj: "Fall for Brainrot" },
+              { icon: <Coins size={18} />, title: "Economy & Monetization", items: ["IAP", "Ads", "In-game economy", "Rebirth loops"], proj: "Roll For Brainrot" },
               { icon: <Gauge size={18} />, title: "Performance & Optimization", items: ["Profiling", "Draw-call budgets", "Streaming", "Mobile perf"], proj: "Roll Down" },
               { icon: <Cpu size={18} />, title: "Gameplay Programming", items: ["Unity / C#", "Roblox / Luau", "Physics", "Platform integration"], proj: "4 Reaction" },
             ].map((m, i) => (

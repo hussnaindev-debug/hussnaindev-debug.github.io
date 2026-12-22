@@ -211,7 +211,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fall-for-brainrot",
-    name: "Fall for Brainrot",
+    name: "Roll For Brainrot",
     platform: "roblox",
     status: "in-development",
     kind: "Downhill Runner + Collector",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
       "A downhill rolling-bubble game with a Brainrot collector economy: custom physics, 100 Brainrots, leaderboards, and anti-cheat. Built solo.",
     role: "Solo Developer · All Systems",
     roleBody:
-      "I'm building Fall for Brainrot on my own: the custom dual-body ball physics and controls, the launch and run loop, bubble durability and glass-shatter, coin/gem pickups and distance-gated rewards, the 100-Brainrot collection with bases and passive income, upgrades, rebirth, quests, global leaderboards, a full pet-sim UI, server-side anti-cheat, and the DataStore saving that holds it all together.",
+      "I'm building Roll For Brainrot on my own: the custom dual-body ball physics and controls, the launch and run loop, bubble durability and glass-shatter, coin/gem pickups and distance-gated rewards, the 100-Brainrot collection with bases and passive income, upgrades, rebirth, quests, global leaderboards, a full pet-sim UI, server-side anti-cheat, and the DataStore saving that holds it all together.",
     accent: "#F59E0B",
     poster: `${M("fall-for-brainrot")}/cover.webp`,
     cover: `${M("fall-for-brainrot")}/cover.webp`,
@@ -242,7 +242,7 @@ export const projects: Project[] = [
       { k: "Status", v: "In development" },
     ],
     overview: [
-      "Fall for Brainrot is a Roblox game in development that mixes a downhill runner with a collector economy. Players climb into a glass bubble, launch off a pad at the top of the hill, and roll down a long slope, building momentum, dodging obstacles, and collecting coins and gems. How far you get determines the Brainrot you earn.",
+      "Roll For Brainrot is a Roblox game in development that mixes a downhill runner with a collector economy. Players climb into a glass bubble, launch off a pad at the top of the hill, and roll down a long slope, building momentum, dodging obstacles, and collecting coins and gems. How far you get determines the Brainrot you earn.",
       "Back at your base, the Brainrots you've collected go on display and generate passive income, which you reinvest into upgrades and rebirths. I'm designing and building every system myself, from the custom ball physics to the economy, the 100-character collection, leaderboards, and anti-cheat.",
     ],
     build: [
