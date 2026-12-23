@@ -17,7 +17,13 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "media", "vfx")
 LENGTHS = os.path.join(ROOT, "src", "data", "vfx-durations.json")
-POSTER = {}
+POSTER = {   # moments that show the object, not only the blast
+    "hell-gate": 2.7, "magma-wyrm": 1.35, "leviathan": 1.85, "tsunami": 1.95, "kraken-slam": 1.95,
+    "petal-cyclone": 1.95, "judgement-scales": 2.45, "star-shatter": 1.95, "tesla-cage": 1.25, "laser-grid": 1.65,
+    "soul-well": 2.15, "chain-cataclysm": 1.95, "halo-vice": 1.75, "sand-tomb": 2.55, "titan-slam": 1.45,
+    "monolith-ring": 2.0, "blood-chalice": 2.25, "skull-blast": 1.95, "sandglass": 2.2, "canyon-cleave": 1.43,
+    "anchor-drop": 1.7, "coffin-rise": 2.33, "event-horizon": 1.35, "void-lance": 1.4,
+}
 LOW = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
 FPS, W, H = 10, 160, 90
 CROP = "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720"

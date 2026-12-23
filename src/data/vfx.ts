@@ -53,7 +53,7 @@ shatter-bloom | Shatter Bloom | An ice flower opens its petals, then shatters.
 hail-comet | Hail Comet | An ice ball skims in from the side with a frost trail.
 whiteout-beam | Whiteout Beam | A blizzard cone that leaves a crust of ice behind.
 winter-crescent | Winter Crescent | Ice blades stand up along the arc of the slash.
-permafrost | Permafrost | The ground freezes outward in plates.
+permafrost | Permafrost | An ice shard drops and the ground freezes outward in plates.
 winter-crown | Winter Crown | An aura of slowly circling ice shards and cold breath.`,
   storm: `
 thunder-pillar | Thunder Pillar | Lightning strikes a stone column and blows it apart.
@@ -69,8 +69,8 @@ stormcaller | Stormcaller | An aura with a small thunderhead turning overhead.`,
   void: `
 eclipse | Eclipse | A black sun swallows the light, then collapses inside its corona.
 event-horizon | Event Horizon | A bent disc of light spins around a black core.
-thousand-eyes | Thousand Eyes | Eyes open in the dark and stare the target down.
-obelisk-row | Obelisk Row | Rune pillars march up out of the ground in a line.
+thousand-eyes | Thousand Eyes | A cloud full of eyes opens overhead and fires down on the target.
+obelisk-row | Obelisk Row | Rune pillars march up in a line and the last one fires.
 mirror-break | Mirror Break | Space cracks like glass and falls out of its frame.
 night-nails | Night Nails | Black spikes stab in from every side.
 void-lance | Void Lance | A black spear with a violet edge.
@@ -84,7 +84,7 @@ tsunami | Tsunami | A curling wave rises and breaks over the area.
 anchor-drop | Anchor Drop | A ship's anchor slams down and its chain breaks up after it.
 kraken-slam | Kraken Slam | Tentacles rise and smash down in turn.
 bubble-crush | Bubble Crush | A sphere of water traps the target, then crushes it.
-pressure-lance | Pressure Lance | A thin, high pressure water jet in a sleeve of mist.
+pressure-lance | Pressure Lance | A water cannon drives a high pressure jet through a row of rings.
 riptide-cleave | Riptide Cleave | A slash shaped like a breaking wave.
 geyser-field | Geyser Field | Water vents blow one after another across the area.
 deep-current | Deep Current | An aura of water ribbons circling the player.`,
@@ -92,35 +92,35 @@ deep-current | Deep Current | An aura of water ribbons circling the player.`,
 mountain-rise | Mountain Rise | A mountain peak punches up through the floor.
 sandglass | Sandglass | A giant hourglass breaks and releases a sandstorm.
 monolith-ring | Monolith Ring | Standing stones slide in and crush the target between them.
-titan-slam | Titan Slam | Slabs of ground flip up in a ring around the impact.
-boulder-crash | Boulder Crash | A boulder rolls in and breaks apart on the target.
+titan-slam | Titan Slam | A giant stone fist drops and slabs of ground flip up around it.
+boulder-crash | Boulder Crash | A boulder bounces in and breaks apart on the target.
 geode-burst | Geode Burst | A rock splits open and crystals shoot out of it.
 quake-line | Quake Line | The ground rips forward in a line of jagged rock.
 canyon-cleave | Canyon Cleave | A giant stone axe comes down and splits the floor open.
-sand-tomb | Sand Tomb | A spinning sand pit swallows the area.
+sand-tomb | Sand Tomb | A sand pit spins open and a buried pyramid rises out of it.
 stone-colossus | Stone Colossus | An aura of floating rock armour plates.`,
   thorn: `
 world-tree | World Tree | Trunk, roots and canopy grow all at once.
-grave-bloom | Grave Bloom | A black thorn flower bursts open.
+grave-bloom | Grave Bloom | A black thorn flower snaps shut, then bursts open.
 petal-cyclone | Petal Cyclone | A blossom storm with a cutting wall of wind.
 seed-bomb | Seed Bomb | A seed pod splits and throws out a starburst of vines.
 bamboo-strike | Bamboo Strike | Bamboo stalks spear up in a cluster.
 spore-blast | Spore Blast | A giant mushroom swells, pops and throws out smaller ones.
 root-lance | Root Lance | Twisted roots drive forward through the ground.
-vine-lash | Vine Lash | Thorned vines crack across the target in crossed lashes.
+vine-lash | Vine Lash | Thorned vines whip across the ground and flowers burst where they land.
 root-crush | Root Crush | Roots knot over the area and squeeze.
 wild-heart | Wild Heart | An aura with spirit antlers and circling leaves.`,
   divine: `
 heavens-blade | Heaven's Blade | A giant sword drops out of the sky, point first.
-judgement-scales | Judgement Scales | A set of scales tips over and light crashes down.
+judgement-scales | Judgement Scales | Stars land on a giant set of scales, tip it both ways and burst.
 wings-of-dawn | Wings of Dawn | Feathered wings unfold and fire their feathers.
 halo-vice | Halo Vice | Three halos tighten around the target.
 dawn-break | Dawn Break | A small sun lifts off the floor and flares into rays.
-star-shatter | Star Shatter | A faceted star cracks into shards of light.
+star-shatter | Star Shatter | A faceted star falls and breaks into smaller stars.
 sun-spear | Sun Spear | A spear of light with a trail of rings.
 seraph-cleave | Seraph Cleave | Two crossed cuts edged with feathers.
 cathedral-rose | Cathedral Rose | A stained glass rose window draws itself in light.
-saint | Saint | An aura of nested, turning halos and soft rays.`,
+saint | Saint | An aura of white wings and turning halos.`,
   grave: `
 death-knell | Death Knell | A ghost bell swings and tolls three times.
 blood-chalice | Blood Chalice | A giant cup tips over and pours out a red flood.
@@ -130,7 +130,7 @@ guillotine | Guillotine | A framed blade drops and the floor splits under it.
 skull-blast | Skull Blast | A skull flies in, bites and explodes.
 spine-lance | Spine Lance | Vertebrae whip out across the ground in a line.
 reapers-harvest | Reaper's Harvest | A full circle scythe sweep.
-soul-well | Soul Well | Ghosts spiral up out of a pit.
+soul-well | Soul Well | A ring of graves opens and a spiral of souls climbs out.
 bone-regent | Bone Regent | An aura with a bone crown and soul smoke.`,
   machine: `
 orbital-cannon | Orbital Cannon | A target ring locks on and a satellite beam lands.
@@ -138,11 +138,11 @@ mushroom-cloud | Mushroom Cloud | A blast with a full smoke column and cap.
 clockwork-crush | Clockwork Crush | Two huge gears grind together over the target.
 drill-breach | Drill Breach | A drill bursts up through the floor.
 piston-punch | Piston Punch | Hydraulic rams slam down and vent steam.
-reactor-breach | Reactor Breach | A core vents, pulls everything in, then blows.
-laser-grid | Laser Grid | Sweeping laser beams cut across the area.
+reactor-breach | Reactor Breach | A reactor shakes its shielding loose, then the core blows it apart.
+laser-grid | Laser Grid | Emitters drop in a ring and close a cage of lasers over the target.
 plasma-cleave | Plasma Cleave | Three stacked cuts with a hot metal edge.
 missile-rain | Missile Rain | A salvo of missiles comes down on smoke trails.
-overdrive | Overdrive | An aura of heat vents and floating armour plates.`,
+overdrive | Overdrive | An aura of turning gears, heat vents and floating armour plates.`,
 };
 
 const LENGTH = durations as Record<string, number>;
