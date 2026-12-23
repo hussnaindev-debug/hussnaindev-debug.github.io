@@ -22,14 +22,20 @@ export default function VideoThumb({
   poster: string;
   alt: string;
   className?: string;
-  /** "hover": desktop plays on hover, touch plays in view. "view": always plays while on screen. */
-  mode?: "hover" | "view";
+  /**
+   * "hover": desktop plays on hover, touch plays in view.
+   * "view": always plays while on screen.
+   * "hover-only": big walls. The video element only exists while hovered, touch keeps the poster.
+   */
+  mode?: "hover" | "view" | "hover-only";
   /** Above-the-fold media: load the poster eagerly at high priority (it is the LCP). */
   priority?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [canPlay, setCanPlay] = useState(false);
+  const [hot, setHot] = useState(false);
+  const onDemand = mode === "hover-only";
 
   useEffect(() => {
     if (!src) return;
@@ -44,7 +50,7 @@ export default function VideoThumb({
 
   // Mobile autoplay-in-view
   useEffect(() => {
-    if (!canPlay || !wrap.current || !video.current) return;
+    if (!canPlay || onDemand || !wrap.current || !video.current) return;
     const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (hoverCapable && mode === "hover") return; // desktop uses hover handlers instead
 
@@ -60,7 +66,7 @@ export default function VideoThumb({
     );
     io.observe(wrap.current);
     return () => io.disconnect();
-  }, [canPlay, mode]);
+  }, [canPlay, mode, onDemand]);
 
   const onEnter = () => {
     if (mode === "hover" && canPlay && video.current) video.current.play().catch(() => {});
@@ -76,8 +82,8 @@ export default function VideoThumb({
     <div
       ref={wrap}
       className={`vthumb ${className}`}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
+      onMouseEnter={onDemand ? () => setHot(true) : onEnter}
+      onMouseLeave={onDemand ? () => setHot(false) : onLeave}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -88,12 +94,12 @@ export default function VideoThumb({
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
       />
-      {src && canPlay && (
+      {src && canPlay && (!onDemand || hot) && (
         <video
           ref={video}
           className="vthumb-video"
           src={src}
-          poster={poster}
+          autoPlay={onDemand}
           muted
           loop
           playsInline

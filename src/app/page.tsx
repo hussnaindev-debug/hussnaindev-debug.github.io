@@ -9,7 +9,8 @@ import ArchiveGrid from "@/components/ArchiveGrid";
 import ClipShowcase from "@/components/ClipShowcase";
 import Reveal from "@/components/Reveal";
 import { getProject, projects, robloxProjects, unityProjects } from "@/data/projects";
-import { clips } from "@/data/clips";
+import { animationClips } from "@/data/clips";
+import { vfxClips, vfxFeatured } from "@/data/vfx";
 import { LinkedinIcon } from "@/components/BrandIcons";
 
 const MAIL =
@@ -77,7 +78,7 @@ export default function Home() {
             <div className="hl-cell"><div className="hl-num">{projects.length}</div><div className="hl-label">Games in the archive</div></div>
             <div className="hl-cell"><div className="hl-num">55K+</div><div className="hl-label">Installs at UFD Studios</div></div>
             <div className="hl-cell"><div className="hl-num">5,000+</div><div className="hl-label">Installs on 4 Reaction</div></div>
-            <div className="hl-cell"><div className="hl-num mag">{clips.length}</div><div className="hl-label">VFX and animation clips</div></div>
+            <div className="hl-cell"><div className="hl-num mag">{vfxClips.length + animationClips.length}</div><div className="hl-label">VFX and animation clips</div></div>
           </div>
         </div>
       </section>
@@ -98,19 +99,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ VFX + ANIMATION ============ */}
+      {/* ============ VFX ============ */}
       <section className="section archive alt" id="vfx">
         <div className="container">
           <Reveal className="section-head">
-            <span className="section-index">{"// THE GAME ARCHIVE · 02"}</span>
-            <h2 className="section-title neon-mag">VFX <span className="st-sub">{"// + Animation"}</span></h2>
+            <span className="section-index">{"// VFX LIBRARY · 02"}</span>
+            <h2 className="section-title neon-mag">VFX <span className="st-sub">{"// Roblox"}</span></h2>
             <div className="arch-tags mag">
-              <span className="hud-label">Animation in Blender</span>
-              <span className="hud-label">VFX in Roblox Studio</span>
-              <span className="hud-label">{clips.length} Clips</span>
+              <span className="hud-label">{vfxClips.length} Effects</span>
+              <span className="hud-label">{vfxFeatured.length} Elements</span>
+              <span className="hud-label">Built in Roblox Studio</span>
             </div>
           </Reveal>
-          <ClipShowcase />
+          <ClipShowcase section="vfx" />
+        </div>
+      </section>
+
+      {/* ============ ANIMATION ============ */}
+      <section className="section archive theme-anim" id="animation">
+        <div className="container">
+          <Reveal className="section-head">
+            <span className="section-index">{"// ANIMATION REEL · 03"}</span>
+            <h2 className="section-title neon-mag">Animation <span className="st-sub">{"// Blender"}</span></h2>
+            <div className="arch-tags mag">
+              <span className="hud-label">{animationClips.length} Clips</span>
+              <span className="hud-label">Animated in Blender</span>
+              <span className="hud-label">Shown clean, then with VFX</span>
+            </div>
+          </Reveal>
+          <ClipShowcase section="animation" />
         </div>
       </section>
 

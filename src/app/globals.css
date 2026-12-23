@@ -32,6 +32,7 @@
   --accent-glow:   rgba(0, 245, 255, 0.55);
 
   --mag-soft:      rgba(255, 43, 214, 0.12);
+  --mag-rgb:       255, 43, 214;
   --mag-border:    rgba(255, 43, 214, 0.40);
 
   /* platform hues */
@@ -157,7 +158,7 @@ img, video { max-width: 100%; display: block; }
 
 /* neon text + glitch helpers */
 .neon { color: var(--cyan); text-shadow: 0 0 10px rgba(0,245,255,0.55), 0 0 22px rgba(0,245,255,0.28); }
-.neon-mag { color: var(--magenta); text-shadow: 0 0 10px rgba(255,43,214,0.5), 0 0 22px rgba(255,43,214,0.25); }
+.neon-mag { color: var(--magenta); text-shadow: 0 0 10px rgba(var(--mag-rgb),0.5), 0 0 22px rgba(var(--mag-rgb),0.25); }
 
 .glitch { position: relative; display: inline-block; }
 .glitch::before, .glitch::after {

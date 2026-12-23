@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/#work", label: "Games" },
   { href: "/#vfx", label: "VFX" },
+  { href: "/#animation", label: "Animation" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
