@@ -59,12 +59,12 @@ winter-crown | Winter Crown | An aura of slowly circling ice shards and cold bre
 thunder-pillar | Thunder Pillar | Lightning strikes a stone column and blows it apart.
 sky-split | Sky Split | The cloud ceiling tears open and light pours down.
 twin-tornado | Twin Tornado | Two funnels circle each other and merge.
-storm-drum | Storm Drum | A giant drum is struck and sends out rings of sound.
+storm-drum | Storm Drum | Two hammers beat a giant drum and lightning strikes on the beat.
 ball-lightning | Ball Lightning | A charged orb swells and collapses, and arcs jump out of it.
 tesla-cage | Tesla Cage | Coils arc to each other and an electric cage snaps shut.
 rail-bolt | Rail Bolt | A dead straight bolt with forks splitting off its sides.
 thunderclap-cleave | Thunderclap Cleave | A wind slash, followed by delayed bolts along its arc.
-chain-cataclysm | Chain Cataclysm | Bolts jump from one target to the next.
+chain-cataclysm | Chain Cataclysm | Lightning jumps from pylon to pylon until they all blow.
 stormcaller | Stormcaller | An aura with a small thunderhead turning overhead.`,
   void: `
 eclipse | Eclipse | A black sun swallows the light, then collapses inside its corona.
