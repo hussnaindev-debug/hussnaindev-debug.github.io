@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Inter, JetBrains_Mono, Orbitron } from "next/font/google";
+import localFont from "next/font/local";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 import "./archive.css";
@@ -11,23 +11,24 @@ import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Bundled files: next/font/google downloads at build time and that fails now and then.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
   display: "swap",
 });
 // Cyberpunk display face for large headings + HUD labels.
-const orbitron = Orbitron({
-  subsets: ["latin"],
+const orbitron = localFont({
+  src: "./fonts/orbitron-latin.woff2",
   variable: "--font-display",
-  weight: ["500", "600", "700", "800", "900"],
+  weight: "500 900",
   display: "swap",
 });
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
   variable: "--font-mono",
-  weight: ["400", "500", "600"],
+  weight: "400 600",
   display: "swap",
 });
 
