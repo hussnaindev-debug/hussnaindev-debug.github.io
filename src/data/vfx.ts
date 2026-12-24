@@ -160,7 +160,7 @@ export const vfxClips: Clip[] = FAMILIES.flatMap((f) =>
       color: f.color,
       ratio: "16/9" as const,
       duration: LENGTH[id],
-      tools: ["Models and textures: Blender", "VFX: Roblox Studio"],
+      tools: ["Models: Blender", "VFX: Roblox Studio"],
       src: `/media/vfx/${id}/clip.mp4`,
       thumb: `/media/vfx/${id}/thumb.mp4`,
       poster: `/media/vfx/${id}/poster.webp`,
