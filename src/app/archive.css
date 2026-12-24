@@ -246,14 +246,15 @@ button.more-card { width: 100%; padding: 0; color: inherit; background: var(--su
   .clib-tabs .arch-tab { flex: none; }
 }
 .ctile {
-  position: relative; display: block; width: 100%; margin: 0; padding: 0;
+  /* a stretched button centres its content: keep the picture at the top */
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; margin: 0; padding: 0;
   background: var(--surface); border: 1px solid var(--border); overflow: hidden; cursor: pointer;
   text-align: left; font: inherit; color: var(--text);
   transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
 }
 .ctile:hover { border-color: var(--magenta); box-shadow: 0 0 0 1px rgba(var(--mag-rgb),.3), 0 0 36px rgba(var(--mag-rgb),.16); }
 .ctile:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
-.ctile-media { position: relative; display: block; aspect-ratio: var(--ratio, 16 / 9); }
+.ctile-media { position: relative; display: block; flex: none; width: 100%; aspect-ratio: var(--ratio, 16 / 9); }
 .ctile-media .vthumb { position: absolute; inset: 0; }
 .ctile-len { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2; font-family: var(--font-mono); font-size: 0.66rem; padding: 0.25rem 0.5rem; background: rgba(7,9,13,.82); color: var(--text); }
 .ctile-body { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem 0.85rem; border-top: 1px solid var(--border); }
