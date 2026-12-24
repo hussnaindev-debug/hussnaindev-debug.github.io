@@ -26,12 +26,15 @@ export interface Clip {
   src: string;
   thumb: string;
   poster: string;
+  /** 480 px copy of the poster, for tiles and strips */
+  small: string;
 }
 
 const C = (id: string) => ({
   src: `/media/clips/${id}/clip.mp4`,
   thumb: `/media/clips/${id}/thumb.mp4`,
   poster: `/media/clips/${id}/poster.webp`,
+  small: `/media/clips/${id}/small.webp`,
 });
 
 const HEIZOU = {

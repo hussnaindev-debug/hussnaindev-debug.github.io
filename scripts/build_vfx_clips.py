@@ -4,7 +4,7 @@
 
 Input:  NNN_EffectName.mp4, one effect each (the name must match a title in src/data/vfx.ts).
         Optional timings.txt beside them, "file windup total" per line, used to find the hit.
-Output: public/media/vfx/<id>/clip.mp4, thumb.mp4, poster.webp and src/data/vfx-durations.json.
+Output: public/media/vfx/<id>/clip.mp4, thumb.mp4, poster.webp, small.webp (480 px tile copy) and src/data/vfx-durations.json.
 
 Per effect: empty head and tail are trimmed, the poster is the frame where the effect covers most
 of the picture, the thumb is a short loop around it. POSTER overrides the time (seconds in clip.mp4).
@@ -43,6 +43,11 @@ def coverage(path):
     return (np.abs(f - empty).max(axis=3) > 28).mean(axis=(1, 2))
 
 
+def small(folder):
+    im = Image.open(os.path.join(folder, "poster.webp")).convert("RGB")
+    im.resize((480, round(480 * im.height / im.width)), Image.LANCZOS).save(os.path.join(folder, "small.webp"), quality=72, method=6)
+
+
 def build(job):
     ident, path, windup = job
     c = coverage(path)
@@ -59,6 +64,7 @@ def build(job):
     t0 = max(0, min(peak - 1.0, d - 3.0))
     run("-ss", f"{t0:.3f}", "-t", 3, "-i", clip, "-vf", "scale=480:-2,fps=30", *x264, "-crf", 29, "-preset", "slow", os.path.join(o, "thumb.mp4"))
     run("-ss", f"{peak:.3f}", "-i", clip, "-frames:v", 1, "-vf", "scale=960:-2", "-c:v", "libwebp", "-quality", 78, os.path.join(o, "poster.webp"))
+    small(o)
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout)
     return ident, round(real, 1), round(peak, 1), [os.path.getsize(os.path.join(o, n)) for n in ("clip.mp4", "thumb.mp4", "poster.webp")]
 

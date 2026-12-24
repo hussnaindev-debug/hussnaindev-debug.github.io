@@ -164,6 +164,7 @@ export const vfxClips: Clip[] = FAMILIES.flatMap((f) =>
       src: `/media/vfx/${id}/clip.mp4`,
       thumb: `/media/vfx/${id}/thumb.mp4`,
       poster: `/media/vfx/${id}/poster.webp`,
+      small: `/media/vfx/${id}/small.webp`,
     }];
   })
 );

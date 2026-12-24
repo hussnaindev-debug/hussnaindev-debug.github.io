@@ -249,7 +249,7 @@ function Slideshow({ clips, label, onExpand }: { clips: Clip[]; label: string; o
             onClick={() => setI(n)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={x.poster} alt="" loading="lazy" />
+            <img src={x.small} alt="" loading="lazy" />
             <span>{x.title}</span>
           </button>
         ))}
@@ -298,7 +298,7 @@ function Library({ tabs, label, onOpen }: { tabs: Tab[]; label: string; onOpen: 
             data-cursor="PLAY"
           >
             <span className="ctile-media">
-              <VideoThumb src={c.thumb} poster={c.poster} alt="" mode={dense ? "hover-only" : "view"} />
+              <VideoThumb src={c.thumb} poster={c.small} alt="" mode={dense ? "hover-only" : "view"} />
             </span>
             <span className="ctile-len">{clipLength(c.duration)}</span>
             <span className="ctile-body">
@@ -367,7 +367,7 @@ function ClipViewer({
             {list.map((x, n) => x.group === c.group && (
               <button key={x.id} type="button" className={`cview-thumb${n === index ? " on" : ""}`} onClick={() => onIndex(n)} aria-label={x.title} aria-current={n === index}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={x.poster} alt="" loading="lazy" />
+                <img src={x.small} alt="" loading="lazy" />
               </button>
             ))}
           </div>
