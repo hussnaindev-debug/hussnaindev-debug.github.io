@@ -6,11 +6,11 @@ import {
 import ParticleField from "@/components/ParticleField";
 import VideoThumb from "@/components/VideoThumb";
 import ArchiveGrid from "@/components/ArchiveGrid";
-import ClipShowcase from "@/components/ClipShowcase";
+import ClipShowcase, { OldClipLinks } from "@/components/ClipShowcase";
 import Reveal from "@/components/Reveal";
-import { getProject, projects, robloxProjects, unityProjects } from "@/data/projects";
+import { coverSet, getProject, projects, robloxProjects, unityProjects } from "@/data/projects";
 import { animationClips } from "@/data/clips";
-import { vfxClips, vfxFeatured } from "@/data/vfx";
+import { COLLECTIONS, libraryClips, vfxFeatured } from "@/data/vfx-library";
 import { LinkedinIcon } from "@/components/BrandIcons";
 
 const MAIL =
@@ -41,7 +41,7 @@ export default function Home() {
               <Link className="btn btn-primary" href="#work" data-cursor="VIEW">
                 Explore the games <ArrowRight size={18} />
               </Link>
-              <Link className="btn btn-ghost" href="#vfx" data-cursor="PLAY">
+              <Link className="btn btn-ghost" href="/vfx" data-cursor="PLAY">
                 <Clapperboard size={16} /> Watch the VFX
               </Link>
             </div>
@@ -58,7 +58,7 @@ export default function Home() {
                 <span className="holo-live"><span className="stat-dot" /> LIVE</span>
               </div>
               <div className="holo-screen">
-                <VideoThumb src={heroGame.previewVideo} poster={heroGame.cover || heroGame.poster} alt={`${heroGame.name} gameplay`} mode="view" priority />
+                <VideoThumb src={heroGame.previewVideo} poster={heroGame.cover || heroGame.poster} alt={`${heroGame.name} gameplay`} mode="view" priority srcSet={coverSet(heroGame)} sizes="(max-width: 960px) 100vw, 600px" />
                 <span className="holo-scan" aria-hidden />
               </div>
               <div className="holo-meta">
@@ -78,7 +78,7 @@ export default function Home() {
             <div className="hl-cell"><div className="hl-num">{projects.length}</div><div className="hl-label">Games in the archive</div></div>
             <div className="hl-cell"><div className="hl-num">55K+</div><div className="hl-label">Installs at UFD Studios</div></div>
             <div className="hl-cell"><div className="hl-num">5,000+</div><div className="hl-label">Installs on 4 Reaction</div></div>
-            <div className="hl-cell"><div className="hl-num mag">{vfxClips.length + animationClips.length}</div><div className="hl-label">VFX and animation clips</div></div>
+            <div className="hl-cell"><div className="hl-num mag">{libraryClips.length + animationClips.length}</div><div className="hl-label">VFX and animation clips</div></div>
           </div>
         </div>
       </section>
@@ -99,19 +99,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ VFX ============ */}
+      {/* ============ VFX: a taste, the library itself is /vfx ============ */}
       <section className="section archive alt" id="vfx">
         <div className="container">
           <Reveal className="section-head">
             <span className="section-index">{"// VFX LIBRARY · 02"}</span>
             <h2 className="section-title neon-mag">VFX <span className="st-sub">{"// Roblox"}</span></h2>
             <div className="arch-tags mag">
-              <span className="hud-label">{vfxClips.length} Effects</span>
-              <span className="hud-label">{vfxFeatured.length} Elements</span>
+              {COLLECTIONS.map((c) => (
+                <span className="hud-label" key={c.id}>{c.groups.reduce((n, g) => n + g.clips.length, 0)} {c.title}</span>
+              ))}
               <span className="hud-label">Built in Roblox Studio</span>
             </div>
           </Reveal>
-          <ClipShowcase section="vfx" />
+          <ClipShowcase label="VFX" clips={vfxFeatured} />
+          <OldClipLinks here={[...vfxFeatured, ...animationClips].map((c) => c.id)} />
+          <div className="vdoors">
+            {COLLECTIONS.map((c) => (
+              <div className="vdoor" key={c.id}>
+                <h3><Link href={`/vfx#${c.id}`} data-cursor="VIEW">{c.title} <ArrowRight size={18} /></Link></h3>
+                <div className="vdoor-cats">
+                  {c.groups.map((g) => (
+                    <Link key={g.id} href={`/vfx#${g.id}`} prefetch={false}>
+                      <i style={{ background: g.color }} aria-hidden />{g.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link className="btn btn-primary btn-mag" href="/vfx" data-cursor="VIEW">
+            <Clapperboard size={18} /> Open the VFX library
+          </Link>
         </div>
       </section>
 
@@ -127,7 +146,12 @@ export default function Home() {
               <span className="hud-label">Shown clean, then with VFX</span>
             </div>
           </Reveal>
-          <ClipShowcase section="animation" />
+          <ClipShowcase
+            label="Animation"
+            theme="theme-anim"
+            clips={animationClips}
+            tabs={[{ group: "heizou", label: "Heizou combat kit" }, { group: "ability", label: "Ability kit" }]}
+          />
         </div>
       </section>
 

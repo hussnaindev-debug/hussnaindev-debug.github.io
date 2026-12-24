@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-// three.js + react-three-fiber (~260 KB gzipped) load only when this decides to show.
+// Kept out of the main bundle: phones and reduced-motion visitors never need it.
 const ParticleCanvas = dynamic(() => import("@/components/ParticleCanvas"), { ssr: false });
 
 /**
@@ -11,7 +11,7 @@ const ParticleCanvas = dynamic(() => import("@/components/ParticleCanvas"), { ss
  * reduced-motion, loaded once the browser is idle so it never competes with
  * the first paint, and paused whenever the hero is scrolled out of view.
  */
-export default function ParticleField({ color = "#7C5CFF" }: { color?: string }) {
+export default function ParticleField({ color = "#9061E3" }: { color?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(true);

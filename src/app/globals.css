@@ -70,7 +70,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scrollbar-gutter: stable; /* no width jump when a popup hides the scrollbar */ }
 
 body {
   background: var(--bg);
@@ -80,7 +80,7 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that makes body a scroll box and breaks position: sticky */
   max-width: 100%;
   position: relative;
 }
@@ -274,6 +274,7 @@ main { position: relative; z-index: 1; }
   padding: 0.45rem 0.75rem; border-radius: 0; transition: color .2s var(--ease), background .2s var(--ease);
 }
 .nav-links > a:hover, .nav-item > a:hover { color: var(--cyan); background: var(--accent-soft); }
+.nav-links > a[aria-current] { color: var(--cyan); }
 .nav-item { position: relative; }
 .nav-dd {
   position: absolute; top: calc(100% + 6px); left: 0; min-width: 168px;

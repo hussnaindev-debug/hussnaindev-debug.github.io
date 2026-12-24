@@ -12,10 +12,10 @@ import { pageview } from "@vercel/analytics";
  * recorded, only page views. So everything worth measuring is reported as a
  * page view with its own path, and shows up under Pages in the dashboard:
  *   /game/<slug>              a case-study popup was opened (?game=<slug>)
- *   /clip/<id>                a clip was opened in the viewer (?clip=<id>)
+ *   /clip/<id>                a clip was opened in the viewer (?clip=<id>, on / and /vfx)
  *   /out/<target>[/<game>]    an outbound click: roblox, google-play, itch,
  *                             email, linkedin, paper (game = which case study)
- * Without this, popups and clips would all count as one view of "/".
+ * Without this, popups and clips would all count as one view of the page they sit on.
  */
 const OUTBOUND: [RegExp, string][] = [
   [/roblox\.com/, "roblox"],
@@ -30,7 +30,7 @@ export default function SiteAnalytics() {
   const pathname = usePathname();
   const params = useSearchParams();
   const game = pathname === "/" ? params.get("game") : null;
-  const clip = pathname === "/" ? params.get("clip") : null;
+  const clip = pathname === "/" || pathname === "/vfx" ? params.get("clip") : null;
 
   // Opening a popup or clip counts as its own view. Closing one does not
   // re-count the homepage: the page itself is tracked once, by pathname.

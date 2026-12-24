@@ -1,6 +1,6 @@
 /* ============================================================
    OPTION A: Showreel archive
-   Games bento + case-study popup + VFX slideshow, library, viewer
+   Games bento + case-study popup + clip slideshow, library, viewer
    ============================================================ */
 
 /* Animation section: same components as VFX, amber instead of magenta. On the
@@ -166,7 +166,7 @@ button.more-card { width: 100%; padding: 0; color: inherit; background: var(--su
   .cmodal-copy span { display: none; }
 }
 
-/* ---- VFX slideshow ---- */
+/* ---- clip slideshow ---- */
 .slides {
   display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.5rem;
   margin-bottom: 3.5rem;
@@ -215,22 +215,32 @@ button.more-card { width: 100%; padding: 0; color: inherit; background: var(--su
   .slides { grid-template-columns: 1fr; }
 }
 
+/* ---- homepage doors into the VFX library ---- */
+.vdoors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.vdoor { padding: 1.3rem 1.4rem 1.4rem; background: var(--bg-2); border: 1px solid var(--border); }
+.vdoor h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-transform: uppercase; margin: 0 0 0.9rem; }
+.vdoor h3 a { display: inline-flex; align-items: center; gap: 0.6rem; transition: color .2s var(--ease), gap .2s var(--ease); }
+.vdoor h3 a:hover { color: var(--magenta); gap: 0.9rem; }
+.vdoor-cats { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.vdoor-cats a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 38px; padding: 0 0.85rem; font-size: 0.9rem; color: var(--text-2); border: 1px solid var(--border); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.vdoor-cats a:hover { color: var(--text); border-color: var(--mag-border); }
+.vdoor-cats i { width: 8px; height: 8px; border-radius: 50%; }
+.btn-mag { background: var(--magenta); color: #1a0416; box-shadow: 0 0 22px rgba(var(--mag-rgb), .3); }
+.btn-mag:hover { background: #FF5CE0; box-shadow: 0 0 34px rgba(var(--mag-rgb), .5); }
+@media (max-width: 760px) {
+  .vdoors { grid-template-columns: 1fr; }
+  .vdoor-cats a { min-height: 44px; }
+  .btn-mag { width: 100%; justify-content: center; }
+}
+
 /* ---- clip library ---- */
 .clib-head { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; margin: 0; }
 .clib-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
-.clib-wall.dense { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 0.6rem; }
-.clib-wall.dense .ctile-body { padding: 0.5rem 0.6rem 0.55rem; }
-.clib-wall.dense .ctile-title { font-size: 0.68rem; }
-.clib-wall.dense .ctile-len { display: none; }
-.clib-dot { display: inline-block; width: 8px; height: 8px; margin-right: 0.5rem; border-radius: 50%; }
 .theme-anim .clib-wall { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
 @media (max-width: 700px) {
   .clib-wall, .theme-anim .clib-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-  .clib-wall.dense { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
   .clib-wall .ctile-body { padding: 0.55rem 0.6rem 0.6rem; }
   .clib-wall .ctile-title { font-size: 0.7rem; }
-  .clib-wall.dense .ctile-set { display: none; }
-  .clib-wall.dense .ctile-title { font-size: 0.56rem; }
   .clib-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 0.4rem; scrollbar-width: none; }
   .clib-tabs::-webkit-scrollbar { display: none; }
   .clib-tabs .arch-tab { flex: none; }

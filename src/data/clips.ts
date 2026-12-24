@@ -1,8 +1,8 @@
 /**
  * Animation clips. Single source of truth for the Animation section on the
- * homepage: its slideshow, library and viewer. The VFX section has its own
- * list in ./vfx.ts; both share the Clip type and the ?clip=<id> links, so an
- * id must be unique across the two.
+ * homepage: its slideshow, library and viewer. The VFX page has its own lists
+ * in ./vfx.ts and ./abilities.ts; all share the Clip type and the ?clip=<id>
+ * links, so an id must be unique across the three.
  *
  * To add a clip: put its files in /public/media/clips/<id>/
  *   clip.mp4   full clip, muted, faststart (viewer + slideshow)
@@ -17,6 +17,7 @@ export interface Clip {
   title: string;
   set: string; // the kit or project this clip belongs to
   group: string; // library filter tab
+  kind?: string; // what sort of move it is: Slash, Beam, Aura ... (shown on VFX tiles, searchable)
   color?: string; // tile and title accent
   desc: string;
   ratio: "16/9" | "9/16" | "1/1" | "4/5";

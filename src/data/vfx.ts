@@ -2,7 +2,7 @@ import type { Clip } from "@/data/clips";
 import durations from "@/data/vfx-durations.json";
 
 /**
- * Roblox VFX library: 10 elements, 10 effects each.
+ * Elemental effects on the /vfx page: 10 elements, 10 effects each.
  *
  * vfx-durations.json is written by scripts/build_vfx_clips.py and lists the
  * effects whose videos exist in /public/media/vfx/<id>/. An effect without an
@@ -10,26 +10,29 @@ import durations from "@/data/vfx-durations.json";
  * without touching media.
  */
 
+/** One category on the /vfx page. Its id is also the #anchor, so keep it unique across all categories. */
 export interface Family {
   id: string;
   label: string;
   color: string;
-  /** effect shown in the slideshow */
-  lead: string;
+  blurb: string;
 }
 
 export const FAMILIES: Family[] = [
-  { id: "ember", label: "Ember", color: "#FF8A3D", lead: "fallen-star" },
-  { id: "frost", label: "Frost", color: "#8FD0FF", lead: "frozen-cathedral" },
-  { id: "storm", label: "Storm", color: "#A9A0FF", lead: "sky-split" },
-  { id: "void", label: "Void", color: "#D65CFF", lead: "eclipse" },
-  { id: "tide", label: "Tide", color: "#3FE0DC", lead: "maelstrom" },
-  { id: "stone", label: "Stone", color: "#D8B184", lead: "mountain-rise" },
-  { id: "thorn", label: "Thorn", color: "#FF8FD0", lead: "world-tree" },
-  { id: "divine", label: "Divine", color: "#FFD766", lead: "heavens-blade" },
-  { id: "grave", label: "Grave", color: "#5CF0A0", lead: "death-knell" },
-  { id: "machine", label: "Machine", color: "#FF6B6B", lead: "orbital-cannon" },
+  { id: "ember", label: "Ember", color: "#FF8A3D", blurb: "Meteors, lava and burning ground." },
+  { id: "frost", label: "Frost", color: "#8FD0FF", blurb: "Ice spires, snow and shattering crystal." },
+  { id: "storm", label: "Storm", color: "#A9A0FF", blurb: "Lightning, wind and thunderclouds." },
+  { id: "void", label: "Void", color: "#D65CFF", blurb: "Black suns, rifts and things with eyes." },
+  { id: "tide", label: "Tide", color: "#3FE0DC", blurb: "Whirlpools, waves and sea beasts." },
+  { id: "stone", label: "Stone", color: "#D8B184", blurb: "Mountains, boulders and splitting ground." },
+  { id: "thorn", label: "Thorn", color: "#FF8FD0", blurb: "Roots, vines and blossom." },
+  { id: "divine", label: "Divine", color: "#FFD766", blurb: "Falling blades, halos and light." },
+  { id: "grave", label: "Grave", color: "#5CF0A0", blurb: "Bones, bells and blood." },
+  { id: "machine", label: "Machine", color: "#FF6B6B", blurb: "Lasers, gears and heavy explosions." },
 ];
+
+/** Every element holds the same ten slots, in this order. */
+const SLOTS = ["Ultimate", "Ultimate", "Ultimate", "Impact", "Impact", "Impact", "Beam & line", "Slash", "Area", "Aura"];
 
 // id | title | what happens
 const ROWS: Record<string, string> = {
@@ -148,7 +151,7 @@ overdrive | Overdrive | An aura of turning gears, heat vents and floating armour
 const LENGTH = durations as Record<string, number>;
 
 export const vfxClips: Clip[] = FAMILIES.flatMap((f) =>
-  ROWS[f.id].trim().split("\n").flatMap((row) => {
+  ROWS[f.id].trim().split("\n").flatMap((row, slot) => {
     const [id, title, desc] = row.split("|").map((s) => s.trim());
     if (!(id in LENGTH)) return [];
     return [{
@@ -157,6 +160,7 @@ export const vfxClips: Clip[] = FAMILIES.flatMap((f) =>
       desc,
       set: `${f.label} set`,
       group: f.id,
+      kind: SLOTS[slot],
       color: f.color,
       ratio: "16/9" as const,
       duration: LENGTH[id],
@@ -168,9 +172,3 @@ export const vfxClips: Clip[] = FAMILIES.flatMap((f) =>
     }];
   })
 );
-
-/** One effect per element for the slideshow; falls back to the first available. */
-export const vfxFeatured: Clip[] = FAMILIES.flatMap((f) => {
-  const own = vfxClips.filter((c) => c.group === f.id);
-  return own.length ? [own.find((c) => c.id === f.lead) ?? own[0]] : [];
-});

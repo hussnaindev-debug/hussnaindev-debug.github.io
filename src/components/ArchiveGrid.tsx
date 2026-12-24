@@ -5,7 +5,7 @@ import { ArrowUpRight, Gamepad2, Sparkles } from "lucide-react";
 import VideoThumb from "@/components/VideoThumb";
 import CaseModal from "@/components/CaseModal";
 import { Icon } from "@/components/iconMap";
-import { projects, getProject, type Project } from "@/data/projects";
+import { coverSet, projects, getProject, type Project } from "@/data/projects";
 
 type Filter = "all" | "roblox" | "unity";
 
@@ -140,7 +140,8 @@ function Tile({ p, c, r, big, onOpen }: { p: Project; c: number; r: number; big:
     >
       <span className="btile-media">
         {hasMedia ? (
-          <VideoThumb src={p.previewVideo} poster={p.cover || p.poster} alt="" mode="view" />
+          <VideoThumb src={p.previewVideo} poster={p.cover || p.poster} alt="" mode="view"
+            srcSet={coverSet(p)} sizes={p.cover && `(max-width: 900px) 100vw, ${r === 2 ? 850 : 600}px`} />
         ) : (
           <span className="btile-ph">
             <Icon name={p.build[0]?.icon || "Gamepad2"} size={big ? 44 : 30} />

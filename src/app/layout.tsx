@@ -33,6 +33,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hussnain-portfolio-next.vercel.app"),
   title: "Hussnain Sajjad · Game Developer (Unity & Roblox)",
   description:
     "Game developer specializing in Unity/C# and Roblox/Luau. Gameplay systems, mobile games, and interactive experiences, from prototype to production.",

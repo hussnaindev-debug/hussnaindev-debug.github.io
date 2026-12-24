@@ -532,3 +532,7 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export const unityProjects = projects.filter((p) => p.platform === "unity");
 export const robloxProjects = projects.filter((p) => p.platform === "roblox");
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** Key-art covers are 1280 px wide with an 800 px copy beside them (cover-800.webp). */
+export const coverSet = (p: Project) =>
+  p.cover && `${p.cover.replace(".webp", "-800.webp")} 800w, ${p.cover} 1280w`;

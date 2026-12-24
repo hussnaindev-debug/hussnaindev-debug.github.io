@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { LinkedinIcon } from "@/components/BrandIcons";
@@ -13,7 +14,7 @@ const MAIL =
 const LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/#work", label: "Games" },
-  { href: "/#vfx", label: "VFX" },
+  { href: "/vfx", label: "VFX" },
   { href: "/#animation", label: "Animation" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
@@ -22,6 +23,8 @@ const LINKS = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const here = (href: string) => (href === pathname ? "page" : undefined);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,7 +52,7 @@ export default function Nav() {
 
         <nav className="nav-links" aria-label="Primary">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href}>{l.label}</Link>
+            <Link key={l.href} href={l.href} aria-current={here(l.href)}>{l.label}</Link>
           ))}
         </nav>
 
@@ -81,7 +84,7 @@ export default function Nav() {
       {open && (
         <div className="mobile-menu">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+            <Link key={l.href} href={l.href} aria-current={here(l.href)} onClick={() => setOpen(false)}>
               {l.label} <ArrowRight size={16} />
             </Link>
           ))}

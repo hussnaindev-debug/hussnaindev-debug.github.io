@@ -17,8 +17,13 @@ export default function VideoThumb({
   className = "",
   mode = "hover",
   priority = false,
+  srcSet,
+  sizes,
+  srcSmall,
 }: {
   src?: string;
+  /** Lighter copy of the video for screens up to 700 px wide. */
+  srcSmall?: string;
   poster: string;
   alt: string;
   className?: string;
@@ -30,10 +35,14 @@ export default function VideoThumb({
   mode?: "hover" | "view" | "hover-only";
   /** Above-the-fold media: load the poster eagerly at high priority (it is the LCP). */
   priority?: boolean;
+  /** Other widths of the poster, and how wide it is drawn: same as on <img>. */
+  srcSet?: string;
+  sizes?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [canPlay, setCanPlay] = useState(false);
+  const [small, setSmall] = useState(false);
   const [hot, setHot] = useState(false);
   const onDemand = mode === "hover-only";
 
@@ -46,6 +55,7 @@ export default function VideoThumb({
     // one-shot: enable video only after reading reduced-motion + Save-Data (client-only)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCanPlay(true);
+    setSmall(window.innerWidth <= 700);
   }, [src]);
 
   // Mobile autoplay-in-view
@@ -88,6 +98,8 @@ export default function VideoThumb({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={poster}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
         className="vthumb-poster"
         loading={priority ? "eager" : "lazy"}
@@ -98,7 +110,7 @@ export default function VideoThumb({
         <video
           ref={video}
           className="vthumb-video"
-          src={src}
+          src={small && srcSmall ? srcSmall : src}
           autoPlay={onDemand}
           muted
           loop
