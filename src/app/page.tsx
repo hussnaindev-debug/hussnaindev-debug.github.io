@@ -7,9 +7,11 @@ import ParticleField from "@/components/ParticleField";
 import VideoThumb from "@/components/VideoThumb";
 import ArchiveGrid from "@/components/ArchiveGrid";
 import ClipShowcase, { OldClipLinks } from "@/components/ClipShowcase";
+import FilmPlayer from "@/components/FilmPlayer";
 import Reveal from "@/components/Reveal";
 import { coverSet, getProject, projects, robloxProjects, unityProjects } from "@/data/projects";
 import { animationClips } from "@/data/clips";
+import { film } from "@/data/film";
 import { COLLECTIONS, libraryClips, vfxFeatured } from "@/data/vfx-library";
 import { LinkedinIcon } from "@/components/BrandIcons";
 
@@ -99,11 +101,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ============ CUTSCENE ============ */}
+      <section className="section archive theme-film" id="cutscene">
+        <div className="container">
+          <Reveal className="section-head">
+            <span className="section-index">{"// CUTSCENE · 02"}</span>
+            <h2 className="section-title neon-mag">Cutscene <span className="st-sub">{"// Roblox"}</span></h2>
+            <div className="arch-tags mag">
+              <span className="hud-label">92 seconds</span>
+              <span className="hud-label">{film.acts.length} acts</span>
+              <span className="hud-label">53 camera shots</span>
+            </div>
+          </Reveal>
+          <FilmPlayer film={film} />
+          <div className="film-info">
+            <div>
+              <h3>{film.title}</h3>
+              <p className="film-story">
+                A fighter has trained on the same wooden golem for years. It took every hit, and it
+                remembers every one. One evening it starts to fight back.
+              </p>
+              <p className="film-warn">Silent film, no dialogue. Contains flashing lights.</p>
+            </div>
+            <dl className="film-made">
+              <dt>Models</dt><dd>Blender</dd>
+              <dt>Movement and camera</dt><dd>Python, baked to keyframes</dd>
+              <dt>Light, VFX, filming</dt><dd>Roblox Studio, Luau</dd>
+              <dt>Abilities</dt><dd>11 from my <Link className="film-link" href="/vfx#abilities">VFX library</Link>, 2 rebuilt for the film</dd>
+            </dl>
+            <div className="film-credit">
+              <p>
+                Story, camera, lighting, effects and most of the animation were made for this film. Some
+                ability poses use free Roblox toolbox animations by other creators.
+              </p>
+              <details>
+                <summary>Animation credits</summary>
+                <p>Toolbox animations uploaded by {film.toolboxCredits.join(", ")}.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ VFX: a taste, the library itself is /vfx ============ */}
       <section className="section archive alt" id="vfx">
         <div className="container">
           <Reveal className="section-head">
-            <span className="section-index">{"// VFX LIBRARY · 02"}</span>
+            <span className="section-index">{"// VFX LIBRARY · 03"}</span>
             <h2 className="section-title neon-mag">VFX <span className="st-sub">{"// Roblox"}</span></h2>
             <div className="arch-tags mag">
               {COLLECTIONS.map((c) => (
@@ -138,7 +182,7 @@ export default function Home() {
       <section className="section archive theme-anim" id="animation">
         <div className="container">
           <Reveal className="section-head">
-            <span className="section-index">{"// ANIMATION REEL · 03"}</span>
+            <span className="section-index">{"// ANIMATION REEL · 04"}</span>
             <h2 className="section-title neon-mag">Animation <span className="st-sub">{"// Blender"}</span></h2>
             <div className="arch-tags mag">
               <span className="hud-label">{animationClips.length} Clips</span>

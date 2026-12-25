@@ -314,7 +314,7 @@ main { position: relative; z-index: 1; }
 }
 .mobile-menu a:hover { color: var(--cyan); }
 .mobile-menu .menu-cta { margin-top: 1rem; justify-content: center; border-bottom: none; }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav-links, .nav-right .nav-icon, .nav-right .nav-cta { display: none; }
   .nav-status { display: none; }
   .nav-toggle { display: grid; }
@@ -371,6 +371,8 @@ main { position: relative; z-index: 1; }
 
 .loader.is-exit { opacity: 0; transform: translateY(-1.5%); pointer-events: none; }
 .loader.is-exit .loader-inner { animation: loaderOut .5s var(--ease) both; }
+.loader.is-quick { transition-duration: .3s; }
+.loader.is-quick.is-exit .loader-inner { animation-duration: .3s; }
 @keyframes loaderOut { to { transform: scale(1.06); filter: blur(4px); opacity: 0; } }
 
 .loader-bar { height: 4px; border-radius: 0; background: var(--surface-2); border: 1px solid var(--accent-border); overflow: hidden; }

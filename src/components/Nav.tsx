@@ -14,6 +14,7 @@ const MAIL =
 const LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/#work", label: "Games" },
+  { href: "/#cutscene", label: "Cutscene" },
   { href: "/vfx", label: "VFX" },
   { href: "/#animation", label: "Animation" },
   { href: "/#about", label: "About" },

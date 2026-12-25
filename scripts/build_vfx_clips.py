@@ -27,6 +27,8 @@ SETS = {
     "abilities": ("abilities", "abilities.ts", "ability-durations.json", 28, "slow",   False),
 }
 OUT = LENGTHS = None
+# Studio's recorder writes BT.601 colours without saying so; unlabelled, browsers read them as BT.709 and shift the reds
+BT601 = ["-bsf:v", "h264_metadata=matrix_coefficients=6"]
 CRF, PRESET, TRIM = 27, "medium", True
 POSTER = {   # moments that show the object, not only the blast
     "hell-gate": 2.7, "magma-wyrm": 1.35, "leviathan": 1.85, "tsunami": 1.95, "kraken-slam": 1.95,
@@ -85,7 +87,7 @@ def reel():
         args += ["-ss", f"{start:.3f}", "-t", f"{length:.3f}", "-i", f]
         chain += f"[{n}:v]fps=30,setpts=PTS-STARTPTS[v{n}];"
     chain += "".join(f"[v{n}]" for n in range(len(REEL))) + f"concat=n={len(REEL)}:v=1[all];[all]crop=1280:624,split[a][b];[b]scale=720:-2[s]"
-    x264 = ["-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", "-movflags", "+faststart"]
+    x264 = ["-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", *BT601, "-movflags", "+faststart"]
     run(*args, "-filter_complex", chain, "-map", "[a]", *x264, "-crf", 34, os.path.join(o, "reel.mp4"), "-map", "[s]", *x264, "-crf", 33, os.path.join(o, "reel-small.mp4"))
     run("-i", os.path.join(o, "reel.mp4"), "-frames:v", 1, "-c:v", "libwebp", "-quality", 80, os.path.join(o, "poster.webp"))
     Image.open(os.path.join(MEDIA, "abilities", "hollow-violet", "poster.webp")).convert("RGB").resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).save(os.path.join(o, "share.jpg"), quality=86)
@@ -111,7 +113,7 @@ def build(job):
         a, d, peak = 0, seconds(path), POSTER[ident]
     o = os.path.join(OUT, ident); os.makedirs(o, exist_ok=True)
     clip = os.path.join(o, "clip.mp4")
-    x264 = ["-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+    x264 = ["-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", *BT601, "-movflags", "+faststart"]
     run("-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", path, "-vf", CROP + ",fps=60", *x264, "-crf", CRF, "-preset", PRESET, clip)
     t0 = max(0, min(peak - 1.0, d - 3.0))
     run("-ss", f"{t0:.3f}", "-t", 3, "-i", clip, "-vf", "scale=480:-2,fps=30", *x264, "-crf", 29, "-preset", "slow", os.path.join(o, "thumb.mp4"))

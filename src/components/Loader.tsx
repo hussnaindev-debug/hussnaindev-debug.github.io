@@ -23,6 +23,7 @@ export default function Loader() {
   const [pct, setPct] = useState(0);
   const [lines, setLines] = useState<number>(0);
   const [exiting, setExiting] = useState(false);
+  const [quick, setQuick] = useState(false);
   const canSkip = useRef(false);
 
   useEffect(() => {
@@ -44,6 +45,7 @@ export default function Loader() {
     let seen = false;
     try { seen = sessionStorage.getItem("booted") === "1"; } catch {}
     const fast = seen || /[?&](game|clip)=/.test(window.location.search);
+    setQuick(fast);
 
     // stream boot lines
     let li = 0;
@@ -51,16 +53,16 @@ export default function Loader() {
       li += 1;
       setLines(li);
       if (li >= BOOT_LINES.length) window.clearInterval(lineId);
-    }, fast ? 90 : 340);
+    }, fast ? 60 : 340);
 
-    // fill progress bar (full boot reaches 100 at ~2.4s, quick boot ~0.9s)
+    // fill progress bar (full boot reaches 100 at ~2.4s, quick boot ~0.5s)
     let p = 0;
     const barId = window.setInterval(() => {
-      p += fast ? 8 + Math.random() * 4 : Math.max(1.5, (100 - p) * 0.06) + Math.random() * 2.5;
+      p += fast ? 16 + Math.random() * 6 : Math.max(1.5, (100 - p) * 0.06) + Math.random() * 2.5;
       if (p >= 100) {
         p = 100;
         window.clearInterval(barId);
-        setTimeout(finish, fast ? 120 : 480);
+        setTimeout(finish, fast ? 80 : 480);
       }
       setPct(Math.floor(p));
     }, 80);
@@ -74,7 +76,7 @@ export default function Loader() {
       setTimeout(() => {
         setShow(false);
         release();
-      }, 700);
+      }, fast ? 350 : 700);
     };
 
     const skip = () => {
@@ -101,7 +103,7 @@ export default function Loader() {
   if (!show) return null;
 
   return (
-    <div className={`loader${exiting ? " is-exit" : ""}`} role="status" aria-label="Loading">
+    <div className={`loader${exiting ? " is-exit" : ""}${quick ? " is-quick" : ""}`} role="status" aria-label="Loading">
       <div className="loader-grid" aria-hidden />
       <div className="loader-inner">
         <div className="loader-logo hud-frame">

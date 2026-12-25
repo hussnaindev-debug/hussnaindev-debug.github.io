@@ -45,13 +45,21 @@ export default function Cursor() {
     };
     raf = requestAnimationFrame(loop);
 
+    const show = (on: boolean) => {
+      if (dot.current) dot.current.style.opacity = on ? "1" : "0";
+      if (ring.current) ring.current.style.opacity = on ? "1" : "0";
+    };
     const interactiveSel = 'a, button, [role="button"], [data-cursor], input, textarea';
     const onOver = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement)?.closest(interactiveSel) as HTMLElement | null;
-      if (el) {
-        ring.current?.classList.add("is-active");
-        setLabel(el.getAttribute("data-cursor") || "");
-      }
+      const target = e.target as HTMLElement | null;
+      // player controls need the normal pointer, and nothing is drawn over a full-screen video
+      const player = !!target?.closest("video[controls]");
+      document.documentElement.classList.toggle("cursor-none", !player);
+      show(!player);
+      // also clears: a button that is removed on click never sends its mouseout
+      const el = target?.closest(interactiveSel) as HTMLElement | null;
+      ring.current?.classList.toggle("is-active", !!el);
+      setLabel(el?.getAttribute("data-cursor") || "");
     };
     const onOut = (e: MouseEvent) => {
       const el = (e.target as HTMLElement)?.closest(interactiveSel);
@@ -60,14 +68,8 @@ export default function Cursor() {
         setLabel("");
       }
     };
-    const onLeave = () => {
-      if (dot.current) dot.current.style.opacity = "0";
-      if (ring.current) ring.current.style.opacity = "0";
-    };
-    const onEnter = () => {
-      if (dot.current) dot.current.style.opacity = "1";
-      if (ring.current) ring.current.style.opacity = "1";
-    };
+    const onLeave = () => show(false);
+    const onEnter = () => show(true);
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseover", onOver);

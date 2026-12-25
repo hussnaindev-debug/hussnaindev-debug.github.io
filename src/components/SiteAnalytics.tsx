@@ -13,6 +13,7 @@ import { pageview } from "@vercel/analytics";
  * page view with its own path, and shows up under Pages in the dashboard:
  *   /game/<slug>              a case-study popup was opened (?game=<slug>)
  *   /clip/<id>                a clip was opened in the viewer (?clip=<id>, on / and /vfx)
+ *   /film/<id>                the cutscene was started (sent by FilmPlayer)
  *   /out/<target>[/<game>]    an outbound click: roblox, google-play, itch,
  *                             email, linkedin, paper (game = which case study)
  * Without this, popups and clips would all count as one view of the page they sit on.
