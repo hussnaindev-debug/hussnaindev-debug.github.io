@@ -314,6 +314,7 @@ main { position: relative; z-index: 1; }
 }
 .mobile-menu a:hover { color: var(--cyan); }
 .mobile-menu .menu-cta { margin-top: 1rem; justify-content: center; border-bottom: none; }
+.mobile-menu .menu-cta, .mobile-menu .menu-cta:hover { color: #04121a; }
 @media (max-width: 1000px) {
   .nav-links, .nav-right .nav-icon, .nav-right .nav-cta { display: none; }
   .nav-status { display: none; }
