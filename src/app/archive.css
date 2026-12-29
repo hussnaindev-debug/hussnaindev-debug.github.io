@@ -278,6 +278,13 @@ button.more-card { width: 100%; padding: 0; color: inherit; background: var(--su
 .film-credit summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--mag-border); }
 .film-credit summary:hover { text-decoration-color: var(--magenta); }
 .film-credit p { margin: 0; max-width: 90ch; overflow-wrap: anywhere; }
+.film-facts { margin: -0.4rem 0 1rem; }
+.film-second { margin-top: 4.5rem; padding-top: 4.5rem; border-top: 1px solid var(--mag-border); }
+@media (min-width: 1001px) { /* the second film is smaller, its text sits beside it */
+  .film-second { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .film-second .film-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .film-second .film-info { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+}
 @media (max-width: 960px) {
   .film-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .film-info { grid-template-columns: minmax(0, 1fr); }

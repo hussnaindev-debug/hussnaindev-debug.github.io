@@ -11,7 +11,7 @@ import FilmPlayer from "@/components/FilmPlayer";
 import Reveal from "@/components/Reveal";
 import { coverSet, getProject, projects, robloxProjects, unityProjects } from "@/data/projects";
 import { animationClips } from "@/data/clips";
-import { film } from "@/data/film";
+import { dummyRemembers, lastLamp } from "@/data/film";
 import { COLLECTIONS, libraryClips, vfxFeatured } from "@/data/vfx-library";
 import { LinkedinIcon } from "@/components/BrandIcons";
 
@@ -106,40 +106,71 @@ export default function Home() {
         <div className="container">
           <Reveal className="section-head">
             <span className="section-index">{"// CUTSCENE · 02"}</span>
-            <h2 className="section-title neon-mag">Cutscene <span className="st-sub">{"// Roblox"}</span></h2>
+            <h2 className="section-title neon-mag">Cutscenes <span className="st-sub">{"// Roblox"}</span></h2>
             <div className="arch-tags mag">
-              <span className="hud-label">92 seconds</span>
-              <span className="hud-label">{film.acts.length} acts</span>
-              <span className="hud-label">53 camera shots</span>
+              <span className="hud-label">2 films</span>
+              <span className="hud-label">Filmed in Roblox Studio</span>
             </div>
           </Reveal>
-          <FilmPlayer film={film} />
-          <div className="film-info">
-            <div>
-              <h3>{film.title}</h3>
-              <p className="film-story">
-                A fighter has trained on the same wooden golem for years. It took every hit, and it
-                remembers every one. One evening it starts to fight back.
-              </p>
-              <p className="film-warn">Silent film, no dialogue. Contains flashing lights.</p>
+          <article className="film-block">
+            <FilmPlayer film={lastLamp} />
+            <div className="film-info">
+              <div>
+                <h3>{lastLamp.title}</h3>
+                <div className="arch-tags mag film-facts">
+                  {lastLamp.facts.map((f) => <span className="hud-label" key={f}>{f}</span>)}
+                </div>
+                <p className="film-story">
+                  A lighthouse keeper once fell asleep. The lamp went out, and the ship Solace was lost.
+                  Thirty years later its bell comes for him, and it only moves in the dark.
+                </p>
+                <p className="film-warn">With sound. One soft flash of lightning, no fast flashing.</p>
+              </div>
+              <dl className="film-made">
+                <dt>Models</dt><dd>Python, built as painted solids in Studio</dd>
+                <dt>Staging and filming</dt><dd>Roblox Studio, Luau</dd>
+                <dt>Mist, breath, water</dt><dd>Drawn by code in Studio</dd>
+                <dt>Lens effects</dt><dd>Python, added afterwards</dd>
+                <dt>Sound</dt><dd>Free recordings, plus rain, wind, sea and bells made in code</dd>
+              </dl>
+              <div className="film-credit">
+                <p>Story, characters, set, animation, camera and light were made for this film.</p>
+                <p>Light beam textures: good_evening and Ozzypig (Roblox). Sound recordings: freesound.org (CC0).</p>
+              </div>
             </div>
-            <dl className="film-made">
-              <dt>Models</dt><dd>Blender</dd>
-              <dt>Movement and camera</dt><dd>Python, baked to keyframes</dd>
-              <dt>Light, VFX, filming</dt><dd>Roblox Studio, Luau</dd>
-              <dt>Abilities</dt><dd>11 from my <Link className="film-link" href="/vfx#abilities">VFX library</Link>, 2 rebuilt for the film</dd>
-            </dl>
-            <div className="film-credit">
-              <p>
-                Story, camera, lighting, effects and most of the animation were made for this film. Some
-                ability poses use free Roblox toolbox animations by other creators.
-              </p>
-              <details>
-                <summary>Animation credits</summary>
-                <p>Toolbox animations uploaded by {film.toolboxCredits.join(", ")}.</p>
-              </details>
+          </article>
+          <article className="film-block film-second">
+            <FilmPlayer film={dummyRemembers} sizes="(max-width: 1000px) 100vw, 720px" />
+            <div className="film-info">
+              <div>
+                <h3>{dummyRemembers.title}</h3>
+                <div className="arch-tags mag film-facts">
+                  {dummyRemembers.facts.map((f) => <span className="hud-label" key={f}>{f}</span>)}
+                </div>
+                <p className="film-story">
+                  A fighter has trained on the same wooden golem for years. It took every hit, and it
+                  remembers every one. One evening it starts to fight back.
+                </p>
+                <p className="film-warn">Silent film, no dialogue. Contains flashing lights.</p>
+              </div>
+              <dl className="film-made">
+                <dt>Models</dt><dd>Blender</dd>
+                <dt>Movement and camera</dt><dd>Python, baked to keyframes</dd>
+                <dt>Light, VFX, filming</dt><dd>Roblox Studio, Luau</dd>
+                <dt>Abilities</dt><dd>11 from my <Link className="film-link" href="/vfx#abilities">VFX library</Link>, 2 rebuilt for the film</dd>
+              </dl>
+              <div className="film-credit">
+                <p>
+                  Story, camera, lighting, effects and most of the animation were made for this film. Some
+                  ability poses use free Roblox toolbox animations by other creators.
+                </p>
+                <details>
+                  <summary>Animation credits</summary>
+                  <p>Toolbox animations uploaded by {dummyRemembers.toolboxCredits.join(", ")}.</p>
+                </details>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
